@@ -155,7 +155,7 @@ class Device(Screenshot, Control, AppControl, Input):
                 logger.warning('ScreenshotMethod ldopengl is available on LD Player only, fallback to auto')
                 self.config.Emulator_ScreenshotMethod = 'auto'
         # DroidCast is available on SDK 23 (Android 6.0) to SDK 34 (Android 14)
-        if self.config.Emulator_ScreenshotMethod in ['DroidCast', 'DroidCast_raw']:
+        if self.config.Emulator_ScreenshotMethod == 'DroidCast':
             if self.sdk_ver < 23 or self.sdk_ver > 34:
                 logger.warning(f'ScreenshotMethod {self.config.Emulator_ScreenshotMethod} is available on '
                                f'Android 6.0 to 14 only (current sdk_ver={self.sdk_ver}), fallback to auto')
